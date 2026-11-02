@@ -35,6 +35,7 @@
   window.addEventListener('hashchange', () => revealTarget(window.location.hash));
   revealTarget(window.location.hash);
 
+  const resetResearchPreviews = new WeakMap();
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
@@ -66,17 +67,29 @@
     video.addEventListener('loadedmetadata', () => { video.playbackRate = playbackRate; });
     let manualPlaying = false;
     let manuallyPaused = false;
+    let startedPreview = false;
 
-    const play = () => video.play().catch(() => {
-      manualPlaying = false;
-      updateButton();
-      button.title = 'Retry video';
-      button.setAttribute('aria-label', `Retry ${project} preview`);
-    });
+    const play = () => {
+      startedPreview = true;
+      return video.play().catch((error) => {
+        if (error.name === 'AbortError') return;
+        manualPlaying = false;
+        updateButton();
+        button.title = 'Retry video';
+        button.setAttribute('aria-label', `Retry ${project} preview`);
+      });
+    };
     const reset = () => {
       video.pause();
-      if (video.readyState > 0) video.currentTime = 0;
+      if (media.classList.contains('research-media')) {
+        // A new load restores the native poster; seeking to zero displays the intro frame.
+        if (startedPreview) {
+          startedPreview = false;
+          video.load();
+        }
+      } else if (video.readyState > 0) video.currentTime = 0;
     };
+    if (media.classList.contains('research-media')) resetResearchPreviews.set(video, reset);
     const updateButton = () => {
       playIcon.toggleAttribute('hidden', !video.paused);
       pauseIcon.toggleAttribute('hidden', video.paused);
@@ -152,7 +165,9 @@
       const credit = card.querySelector('.media-credit')?.textContent.trim() || '';
       const autoplay = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      video.pause();
+      const resetPreview = resetResearchPreviews.get(video);
+      if (resetPreview) resetPreview();
+      else video.pause();
       trigger = media;
       lightboxTitle.textContent = card.querySelector('h3')?.textContent.trim() || '';
       lightboxCredit.textContent = credit;

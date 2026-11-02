@@ -349,12 +349,13 @@ p { margin: 0; }
   width: 100%; height: 100%;
   display: block; object-fit: cover;
 }
-.research-card .publication-preview { max-width: none; margin-bottom: 14px; }
+/* width: overrides the 260px publication-preview width at tablet sizes; research media spans the card. */
+.research-card .publication-preview { width: 100%; max-width: none; margin-bottom: 14px; }
 .research-card .publication-preview .research-media { margin-bottom: 0; }
 .research-card .media-credit { margin: -6px 0 12px; color: var(--faint); font-size: 11.5px; line-height: 1.4; }
 .research-card h3 { font-size: 16px; line-height: 1.35; letter-spacing: -.01em; }
 .research-card .backbone { margin-top: 4px; color: var(--muted); font-size: 12.5px; }
-.research-card .backbone span { white-space: nowrap; }
+.research-card .backbone span { white-space: normal; }
 .research-card p.body { margin-top: 10px; font-size: 14.5px; line-height: 1.52; color: var(--text); }
 
 /* ---------- experience ---------- */
