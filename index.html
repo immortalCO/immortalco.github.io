@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="assets/css/site-v2.css?v=20261102b">
+  <link rel="stylesheet" href="assets/css/site-v2.css?v=20261112">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -65,7 +65,7 @@
         <p class="hero-title">Ph.D. Candidate in Computer Science, <a href="https://cs.illinois.edu/" target="_blank" rel="noreferrer">University of Illinois Urbana-Champaign</a></p>
 
         <p class="hero-lead">I work on <strong>diffusion-based controllable image and video generation</strong> at UIUC, advised by <a href="https://yxw.cs.illinois.edu/" target="_blank" rel="noreferrer">Yu-Xiong Wang</a>. I design the supervision, training data, and curricula that teach pretrained generative models new capabilities, including new visual controls, multi-view and temporal consistency, and minute-scale identity-consistent video.</p>
-        <p class="hero-lead">I am now extending this work toward <strong>unified multimodal models</strong> in which reasoning guides generation and generated outcomes improve reasoning. My ongoing projects develop <a href="#research">visual world models</a> that predict the next screen after a UI action, physical events from observed video, and robot–object interactions under a prescribed motion.</p>
+        <p class="hero-lead">My current work builds <a href="#research">generative world models</a> that predict what an action or event will cause: the next screen after a UI action, the continuation of a physical event, and the camera view of a robot following a commanded trajectory. My long-term goal is <strong>one model combining the understanding and reasoning of vision-language models (VLMs) with the visual generation capabilities of diffusion models</strong>, so reasoning guides generation and generation improves reasoning (<a href="#vision">research vision</a>).</p>
 
         <p class="status-line">
           <span class="dot" aria-hidden="true"></span>
@@ -277,33 +277,49 @@
     <!-- ============ Current research ============ -->
     <section class="section" id="research" aria-labelledby="research-title">
       <div class="section-head">
-        <h2 id="research-title">Current Research: Generative World Models</h2>
+        <h2 id="research-title">Current Research: Generative World Models <span class="research-status">Planned submissions to CVPR 2027</span></h2>
       </div>
-      <p class="section-intro">Each project adapts a unified multimodal model, a vision-language reasoner paired with a diffusion generator, to predict what happens next on a screen, in a physical scene, or under a robot's motion. In computer use, feedback derived from generated screens already measurably improves the reasoner. Physics and robotics move to video, where feedback must judge motion and the generator must get contact and its consequences right.</p>
+      <p class="section-intro">Three current projects develop and evaluate generative world models for computer use, physical events, and robotics, focusing on reliable predictions of actions and their visual consequences.</p>
       <div class="research-grid">
         <article class="research-card">
-          <div class="research-media"><video muted loop playsinline preload="metadata" poster="assets/img/research/cu-feedback-correction.jpg?v=20261102b" data-preview-video aria-label="Explainer of one training-set example. A drawing app: after a swipe with the fill tool, the Reasoner's predicted description is rendered by the Generator with the lower canvas still white. A teacher compares the render with the real next screen and changes one phrase, so the text says the orange reaches the bottom navigation bar. Rendered from the corrected text, the canvas fills like the real screen. The Reasoner is trained offline on such corrections; no teacher or real next screen is used at test time."><source src="assets/media/research/cu-feedback-correction.mp4?v=20261102b" type="video/mp4"></video></div>
-          <p class="media-credit">One training-set example: the teacher sees the render beside the real next screen and edits one phrase of the Reasoner's text. Rendered from the corrected text, the canvas fills like the real screen.</p>
-          <h3>Computer-use visual world model</h3>
-          <p class="backbone">Image diffusion · SenseNova-U1-8B-MoT · <span>2025–26 · project lead, supervising an undergraduate intern</span></p>
-          <p class="body">A language Reasoner predicts what a UI action will change, and a post-trained diffusion Generator produces the next screenshot conditioned on that prediction. We distill <strong>generative feedback</strong> into the Reasoner: a teacher compares the generated next screen with the real one and locally corrects the Reasoner's own prediction. The Reasoner is then trained offline on these corrections in a single round, so inference needs no teacher or real next screen. In a controlled comparison with the conditioning branch and Generator fixed, the distillation raised VLM-judged screen similarity (0–100) from 74.09 to 78.57 on 92 held-out AndroidWorld transitions; distilling corrections made without seeing the generated screen reached 74.74.</p>
-        </article>
+<div class="research-media"><video aria-label="GUI training example comparing generated screens with a reference screen." data-preview-video="" loop="" muted="" playsinline="" poster="assets/img/research/cu-feedback-correction.jpg?v=20261102b" preload="metadata"><source src="assets/media/research/cu-feedback-correction.mp4?v=20261102b" type="video/mp4"/></video></div>
+<p class="media-credit">A training-set illustration of GUI next-screen prediction, comparing generated screens with a reference screen.</p>
+<h3>ProofPass: visual GUI world model</h3>
+<p class="backbone">Image diffusion · SenseNova-U1-8B-MoT · <span>2026 · project lead, supervising an undergraduate intern</span></p>
+<p class="body">I lead ProofPass, a visual GUI world model that predicts the screen resulting from a user-interface action. It combines VLM reasoning and diffusion-based image generation, with a <strong>generation-informed training approach</strong> that improves prediction fidelity. Controlled ablations establish the contribution of the training design. On 654 AndroidWorld test transitions, the full system scores <strong>71.86/100</strong> in VLM-judged screen similarity, compared with 66.87 for supervised fine-tuning alone. Across 109 live Android tasks, four agents' pooled success increases by <strong>5.73 percentage points</strong> when they consult the model. The gain also holds against a control that selects among candidate actions without predicted screens.</p>
+</article>
         <article class="research-card">
-          <div class="research-media"><video muted loop playsinline preload="metadata" poster="assets/img/research/physics-contact-diagnostics.jpg?v=20261102b" data-preview-video aria-label="Diagnostic video at half speed. Each example starts from one second of real video, then shows the recording beside two samples generated from it with random seeds 42 and 43. Dominoes: in the recording a gap stops the chain and the left group stays standing; in both samples the chain crosses the gap. Balls: in the recording the incoming gray ball stays against the dark ball; in one sample it vanishes, in the other it rolls away."><source src="assets/media/research/physics-contact-diagnostics.mp4?v=20261102b" type="video/mp4"></video></div>
-          <p class="media-credit">Diagnostic examples at half speed. From the same first second of real video, two samples of one model (seeds 42, 43) go wrong at contact: dominoes cross a gap that stops the real chain, and a ball vanishes or rolls away.</p>
-          <h3>Physical-event world model</h3>
-          <p class="backbone">Video diffusion · Cosmos3-Nano · <span>2025–26 · project lead, supervising an undergraduate intern</span></p>
-          <p class="body">We adapt <strong>Cosmos3-Nano video diffusion</strong> to predict the next short window of a physical event from observed RGB frames and a structured event description, chaining windows into autoregressive video rollouts. Controlled tests examine contact responses, object persistence, and how much predictions rely on the text conditioning. Comparing rollouts from real and generated prefixes helps separate errors in the learned dynamics from errors that compound as generated frames are fed back. Feedback on video has to judge motion, not just appearance, so we also built a benchmark of 3,571 simulated rigid-body clips for diagnosing video judges, with simulator labels that separate physical errors from visual flaws.</p>
-        </article>
+<div class="research-media"><video aria-label="Diagnostic physical video continuations alongside recorded outcomes, illustrating contact and object-persistence errors." data-preview-video="" loop="" muted="" playsinline="" poster="assets/img/research/physics-contact-diagnostics.jpg?v=20261102b" preload="metadata"><source src="assets/media/research/physics-contact-diagnostics.mp4?v=20261102b" type="video/mp4"/></video></div>
+<p class="media-credit">Diagnostic examples of physical video continuation, comparing recordings with generated videos.</p>
+<h3>Physics-aware video continuation</h3>
+<p class="backbone">Video diffusion · Cosmos3-Nano · <span>2026 · project lead, supervising an undergraduate intern</span></p>
+<p class="body">I lead a study of where physical-outcome errors arise in <strong>plan-guided video generation</strong>. Our controlled evaluations identify planning as a decisive factor in the physical outcomes of the video models studied. We also post-trained <strong>Cosmos3-Nano</strong> for physical video continuation, gaining <strong>8.74 Physics-IQ points</strong> over the base model under the same interface, and developed a <strong>training-free planning method</strong> that improves over single-call planning.</p>
+</article>
         <article class="research-card">
-          <div class="research-media"><video muted loop playsinline preload="metadata" poster="assets/img/research/robot-motion-conditioned.jpg?v=20261102b" data-preview-video aria-label="Explainer video in two parts. Part 1, a held-out DROID scene (put the green plush toy in the drawer): the recording so far and a supplied robot motion, rendered; the model's imagined next 1.6 seconds beside the recording of what the demonstrator did; then four supplied motions (the demonstrator's, shifted 8 cm either way, frozen), each imagined clip following its own motion. Part 2, a synthetic registration test: an example rendering and observation shifted differently, then a new query where the earlier curriculum copies the rendering's position and the later curriculum lands on the target outline."><source src="assets/media/research/robot-motion-conditioned.mp4?v=20261102b" type="video/mp4"></video></div>
-          <p class="media-credit">On a held-out DROID scene, each imagined clip follows the motion it is given. In a synthetic registration test, the later curriculum applies the paired example's offset instead of copying the rendering's position.</p>
-          <h3>Robot-interaction world model</h3>
-          <p class="backbone">Motion-conditioned video diffusion · Cosmos3-Nano · <span>2025–26 · solo project</span></p>
-          <p class="body">I adapt only the video Generator of Cosmos3-Nano, training on simulated and real robot data (MimicGen, RoboTwin, DROID, RH20T, AgiBot) to predict robot–object interaction video from a starting scene, recent frames, and a supplied robot motion. The motion enters through a visual conditioning interface: its rendering, plus paired render–observation examples from the target setup. <strong>Correspondence curricula</strong> deliberately shift and scale the two sides of these examples differently, so the model must apply the demonstrated render-to-camera mapping instead of copying the rendering's position. The next goals are transfer to new camera setups without retraining and predicting a motion's consequences for objects, such as release when the gripper opens.</p>
-        </article>
+<div class="research-media"><video aria-label="Robot video predictions for several commanded motions, followed by a synthetic diagnostic comparison." data-preview-video="" loop="" muted="" playsinline="" poster="assets/img/research/robot-motion-conditioned.jpg?v=20261102b" preload="metadata"><source src="assets/media/research/robot-motion-conditioned.mp4?v=20261102b" type="video/mp4"/></video></div>
+<p class="media-credit">Robot-motion prediction in a held-out DROID scene, followed by a synthetic diagnostic.</p>
+<h3>Peek&amp;Perform: robot world model for new setups</h3>
+<p class="backbone">Motion-conditioned video diffusion · Cosmos3-Nano · <span>2026 · solo project</span></p>
+<p class="body">Peek&amp;Perform is a robot video world model for predicting the visual consequences of commanded motion in new setups, without target-camera calibration or per-setup retraining. I independently designed its <strong>control and adaptation methods</strong>, built the training and evaluation pipelines, and post-trained Cosmos3-Nano on more than 100k real and simulated clips. In a comparison on <strong>one unseen robot (24 cases)</strong>, with no method receiving camera calibration, it achieved a robot IoU of <strong>.647 versus .565</strong> for the best of six published world models. On the final six frames, the scores were .575 versus .438.</p>
+</article>
       </div>
-      <p class="section-intro" style="margin:20px 0 0">Next, I plan to extend the reasoner–generator interface beyond text to visual plans that the generator reads directly, train motion-sensitive reasoning that can critique generated video, and move the feedback from an external teacher into the model itself.</p>
+    </section>
+
+        <!-- ============ Research vision ============ -->
+    <section class="section" id="vision" aria-labelledby="vision-title">
+      <div class="section-head">
+        <h2 id="vision-title">Research Vision</h2>
+        <p class="aside">Research direction</p>
+      </div>
+      <p class="vision-lead">My long-term goal is <strong>a unified model that combines the understanding and reasoning of vision-language models (VLMs) with the visual generation capabilities of diffusion models</strong>. I want reasoning to guide what the model generates, and the visual, 3D and motion knowledge learned through generation to strengthen what it understands. The aim is a model that can reason about possible outcomes as well as generate them.</p>
+      <figure class="vision-figure">
+        <picture>
+          <source media="(max-width: 860px)" srcset="assets/img/research/vision-concept-mobile.svg" type="image/svg+xml" width="440" height="512">
+          <img src="assets/img/research/vision-concept.svg" width="760" height="330" loading="lazy" decoding="async" alt="Research vision: one unified model combines VLM understanding and reasoning with diffusion-based visual generation. Reasoning guides generation, while visual, 3D and motion knowledge learned through generation enriches understanding.">
+        </picture>
+        <figcaption>Research vision: one unified model that combines the understanding and reasoning of a VLM with the visual generation of diffusion, so that each strengthens the other. Reasoning guides generation, and the visual, 3D and motion knowledge of generation enriches understanding and reasoning.</figcaption>
+        <p class="vision-download"><a href="assets/img/research/vision-concept.svg" target="_blank" rel="noopener">View SVG</a></p>
+      </figure>
     </section>
 
     <!-- ============ Experience ============ -->
@@ -378,7 +394,7 @@
         <div class="skills">
           <p><span class="k">Tools:</span> PyTorch, Python, C++, FSDP2, torch.compile, Slurm, MuJoCo</p>
           <p><span class="k">Models:</span> image/video diffusion, diffusion Transformers (DiT), video world models (NVIDIA Cosmos), unified multimodal models (mixture-of-transformers), vision-language models, LoRA</p>
-          <p><span class="k">Practice:</span> training diffusion models with rectified-flow / flow-matching objectives, diffusion post-training (supervised fine-tuning, LoRA, reward-based tuning with DiffusionNFT), distilling teacher corrections from generative feedback into a language Reasoner, action and multimodal conditioning, video and robot-data pipelines, multi-GPU training with exact checkpoint resume, held-out benchmark design, human and VLM-judge evaluation, paired-bootstrap statistics</p>
+          <p><span class="k">Practice:</span> training diffusion models with rectified-flow / flow-matching objectives, diffusion post-training (supervised fine-tuning, LoRA, reward-based tuning with DiffusionNFT), multimodal supervision and model adaptation, action and multimodal conditioning, video and robot-data pipelines, multi-GPU training with exact checkpoint resume, held-out benchmark design, human and VLM-judge evaluation, paired-bootstrap statistics</p>
         </div>
       </div>
       <div>
@@ -397,7 +413,7 @@
   <footer class="site-footer">
     <div class="page footer-inner">
       <span>© <span data-year></span> Jun-Kun Chen</span>
-      <span class="footer-contact"><a href="mailto:immortalco233@gmail.com">immortalco233@gmail.com</a><a href="mailto:junkun3@illinois.edu">junkun3@illinois.edu</a><a href="files/Jun-Kun_Chen_CV_Academic.pdf">Academic CV</a></span>
+      <span class="footer-contact"><a href="mailto:immortalco233@gmail.com">immortalco233@gmail.com</a><a href="mailto:junkun3@illinois.edu">junkun3@illinois.edu</a></span>
     </div>
   </footer>
 

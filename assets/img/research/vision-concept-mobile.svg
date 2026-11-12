@@ -1,0 +1,30 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 512' width='440' height='512' role='img' aria-label='Research vision: one unified model with two capabilities that strengthen each other. A VLM provides understanding and reasoning. Diffusion provides visual generation. Reasoning guides generation, and the visual, 3D and motion knowledge of generation enriches understanding. Training: develop complementary capabilities. Inference: reason and generate together.' font-family='Inter, Segoe UI, Helvetica, Arial, sans-serif'>
+  <rect x='6' y='6' width='428' height='500' rx='14' fill='#f5f9fd' stroke='#c3ccd6' stroke-width='1.2' stroke-dasharray='6 5'/>
+  <g text-anchor='middle'>
+    <text x='220' y='40' font-size='19' font-weight='700' fill='#171a1e'>One unified model</text>
+    <text x='220' y='63' font-size='14' fill='#3d4650'>Goal: two capabilities that strengthen each other</text>
+    <rect x='24' y='86' width='392' height='92' rx='10' fill='#e8f0f9' stroke='#1c5ea5' stroke-width='2'/>
+    <text x='220' y='124' font-size='22' font-weight='700' fill='#1c5ea5'>VLM</text>
+    <text x='220' y='152' font-size='16' font-weight='600' fill='#171a1e'>Understanding and reasoning</text>
+    <rect x='24' y='318' width='392' height='92' rx='10' fill='#e2f3f0' stroke='#12807a' stroke-width='2'/>
+    <text x='220' y='356' font-size='22' font-weight='700' fill='#12807a'>Diffusion</text>
+    <text x='220' y='384' font-size='16' font-weight='600' fill='#171a1e'>Visual generation</text>
+    <line x1='24' y1='432' x2='416' y2='432' stroke='#c3ccd6' stroke-width='1'/>
+    <text x='220' y='460' font-size='14' fill='#3d4650'><tspan font-weight='700' fill='#171a1e'>Training:</tspan> develop complementary capabilities</text>
+    <text x='220' y='484' font-size='14' fill='#3d4650'><tspan font-weight='700' fill='#171a1e'>Inference:</tspan> reason and generate together</text>
+  </g>
+  <line x1='42' y1='184' x2='42' y2='298' stroke='#1c5ea5' stroke-width='4'/>
+  <polygon points='42,313 34,297 50,297' fill='#1c5ea5'/>
+  <line x1='236' y1='312' x2='236' y2='198' stroke='#12807a' stroke-width='4'/>
+  <polygon points='236,183 228,199 244,199' fill='#12807a'/>
+  <g text-anchor='start'>
+    <text x='60' y='223' font-size='15.5' font-weight='600' fill='#171a1e'>Reasoning-guided</text>
+    <text x='60' y='243' font-size='15.5' font-weight='600' fill='#171a1e'>generation</text>
+    <text x='60' y='265' font-size='14' fill='#3d4650'>reasoning directs</text>
+    <text x='60' y='283' font-size='14' fill='#3d4650'>what is generated</text>
+    <text x='254' y='223' font-size='15.5' font-weight='600' fill='#171a1e'>Generation-enriched</text>
+    <text x='254' y='243' font-size='15.5' font-weight='600' fill='#171a1e'>understanding</text>
+    <text x='254' y='265' font-size='14' fill='#3d4650'>visual, 3D and</text>
+    <text x='254' y='283' font-size='14' fill='#3d4650'>motion knowledge</text>
+  </g>
+</svg>
