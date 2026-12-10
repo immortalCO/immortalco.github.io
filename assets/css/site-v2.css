@@ -275,8 +275,10 @@ p { margin: 0; }
 .publication .authors { margin-top: 6px; color: var(--muted); font-size: 13.5px; }
 .publication .authors strong { color: var(--ink); font-weight: 600; }
 .publication .summary { margin-top: 8px; color: var(--text); font-size: 15px; line-height: 1.5; max-width: 720px; }
-.publication-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 9px; }
-.publication-links a { font-size: 13.5px; font-weight: 500; }
+.publication-links { margin-top: 9px; font-size: 13.5px; }
+.publication-links a { font-weight: 500; }
+.publication-link-pair { display: inline-block; white-space: nowrap; }
+.publication-link-separator { color: var(--muted); }
 
 .all-pubs { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 16px; }
 .all-pubs summary {
@@ -314,7 +316,7 @@ p { margin: 0; }
 .pub-compact .v { color: var(--accent-ink); font-size: 12.5px; font-weight: 600; margin-left: 6px; white-space: nowrap; }
 .pub-compact .a { display: block; margin-top: 2px; color: var(--muted); font-size: 13px; }
 .pub-compact .a strong { color: var(--ink); font-weight: 600; }
-.pub-compact .l { margin-left: 8px; font-size: 12.5px; }
+.pub-compact .publication-link-pair { margin-left: 5px; font-size: 12.5px; }
 .name-note { margin-top: 16px; color: var(--faint); font-size: 12.5px; }
 
 /* ---------- current research ---------- */

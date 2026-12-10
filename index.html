@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="assets/css/site-v2.css?v=20261112">
+  <link rel="stylesheet" href="assets/css/site-v2.css?v=20261209">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -47,8 +47,8 @@
     <div class="page header-inner">
       <a class="site-name" href="#top">Jun-Kun Chen</a>
       <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#research">Recent Projects</a>
         <a href="#publications">Publications</a>
-        <a href="#research">Current Research</a>
         <a href="#experience">Experience</a>
         <a class="nav-cv" href="files/Jun-Kun_Chen_CV_Industry.pdf">CV</a>
       </nav>
@@ -109,6 +109,37 @@
       </li>
     </ul>
 
+    <!-- ============ Current research ============ -->
+    <section class="section" id="research" aria-labelledby="research-title">
+      <div class="section-head">
+        <h2 id="research-title">Recent Projects</h2>
+      </div>
+      <p class="section-intro">Three current projects develop and evaluate generative world models for computer use, physical events, and robotics, focusing on reliable predictions of actions and their visual consequences.</p>
+      <div class="research-grid">
+        <article class="research-card">
+          <div class="research-media"><video aria-label="Robot video predictions for several commanded motions, followed by a synthetic diagnostic comparison." data-preview-video="" loop="" muted="" playsinline="" poster="assets/img/research/robot-motion-conditioned.jpg?v=20261102b" preload="metadata"><source src="assets/media/research/robot-motion-conditioned.mp4?v=20261102b" type="video/mp4"></video></div>
+          <p class="media-credit">Robot-motion prediction in a held-out DROID scene, followed by a synthetic diagnostic.</p>
+          <h3>Peek&amp;Perform: robot video prediction in new setups</h3>
+          <p class="backbone"><strong>Submitted</strong> · <span>2026 · independently designed and implemented</span></p>
+          <p class="body">I trained a video diffusion model to predict commanded motion in a new robot setup from a short clip paired with a rendering of the same motion. Given the same canonical view, it localized the robot more accurately than rendering-based baselines on held-out lab recordings and an unseen robot.</p>
+        </article>
+        <article class="research-card">
+          <div class="research-media"><video aria-label="Diagnostic physical video continuations alongside recorded outcomes, illustrating contact and object-persistence errors." data-preview-video="" loop="" muted="" playsinline="" poster="assets/img/research/physics-contact-diagnostics.jpg?v=20261102b" preload="metadata"><source src="assets/media/research/physics-contact-diagnostics.mp4?v=20261102b" type="video/mp4"></video></div>
+          <p class="media-credit">Diagnostic examples of physical video continuation, comparing recordings with generated videos.</p>
+          <h3>How plans steer physical video prediction</h3>
+          <p class="backbone"><strong>Submitted</strong> · <span>2026 · project lead, supervising an undergraduate intern</span></p>
+          <p class="body">I led a study that held the opening frames and video generator fixed while changing the outcome stated in a planner’s description. When the planner inspected the opening frames before generation, the resulting videos matched the recorded outcomes more often.</p>
+        </article>
+        <article class="research-card">
+          <div class="research-media"><img src="assets/img/research/gui-next-screen-concept.svg" width="320" height="180" alt="Concept diagram showing a proposed tap, a text prediction of what changes, and a possible next screen rendered from that prediction."></div>
+          <p class="media-credit">A proposed tap and its possible effect, shown schematically.</p>
+          <h3>Visual GUI World Models</h3>
+          <p class="backbone"><strong>In preparation for ICML</strong> · <span>2026 · project lead, mentoring an undergraduate</span></p>
+          <p class="body">Given the current screen and a proposed action, one branch of a shared model describes the expected changes and a diffusion branch renders a possible next screen.</p>
+        </article>
+      </div>
+    </section>
+
     <!-- ============ Publications ============ -->
     <section class="section" id="publications" aria-labelledby="publications-title">
       <div class="section-head">
@@ -148,7 +179,7 @@
             <h3><a href="https://papers.nips.cc/paper_files/paper/2025/hash/e418c5302456a4ef275f43b001830458-Abstract-Conference.html" target="_blank" rel="noreferrer">Virtual Fitting Room: Generating Arbitrarily Long Videos of Virtual Try-On from a Single Image</a></h3>
             <p class="authors"><strong>Jun-Kun Chen</strong>, Aayush Bansal, Minh Phuoc Vo, Yu-Xiong Wang</p>
             <p class="summary">Builds on <a href="#dress-and-dance">Dress&amp;Dance</a> (D&amp;D). Learns reference-conditioned generation from ordinary pairs of short clips. At inference, generated 360° anchors keep identity consistent in try-on videos <strong>up to 90 seconds</strong> long. On 30–50 s hard-motion tests it scores highest on VBench subject consistency, background consistency, and motion smoothness against D&amp;D+FramePack and D&amp;D+Kling 2.0 (<strong>93.2 / 95.3 / 99.4</strong> vs. 88.3 / 91.0 / 98.2 and 92.7 / 94.1 / 98.9), with comparable GPT-judged try-on quality.</p>
-            <p class="publication-links"><a href="VirtualFittingRoom/">Project</a><a href="https://papers.nips.cc/paper_files/paper/2025/hash/e418c5302456a4ef275f43b001830458-Abstract-Conference.html" target="_blank" rel="noreferrer">Paper</a><a href="https://arxiv.org/abs/2509.04450" target="_blank" rel="noreferrer">Preview (arXiv, Sep. 2025)</a></p>
+            <p class="publication-links"><span class="publication-link-pair"><a href="VirtualFittingRoom/">Project</a><span class="publication-link-separator" aria-hidden="true"> | </span><a href="https://arxiv.org/abs/2509.04450" target="_blank" rel="noreferrer" title="Preview (Sep. 2025)">arXiv</a></span><span class="publication-link-separator" aria-hidden="true"> | </span><a href="https://papers.nips.cc/paper_files/paper/2025/hash/e418c5302456a4ef275f43b001830458-Abstract-Conference.html" target="_blank" rel="noreferrer">Paper</a></p>
           </div>
         </article>
 
@@ -159,7 +190,7 @@
             <h3><a href="DressAndDance/DnD_full.pdf?v=20260906194949" target="_blank" rel="noreferrer">Dress&amp;Dance: Dress up and Dance as You Like It</a></h3>
             <p class="authors"><strong>Jun-Kun Chen</strong>, Aayush Bansal, Minh Phuoc Vo, Yu-Xiong Wang</p>
             <p class="summary">A general framework for conditional video generation: <strong>CondNet</strong> maps text, layout, pose, garment, and identity into one conditioning space, and target-steered supervision with staged training adds these controls to pretrained video diffusion. Demonstrated on high-resolution virtual try-on, it generates 1152×720, 24-FPS videos and reaches FVD (lower is better) of <strong>157 vs. 197</strong> on Internet videos and <strong>20 vs. 49</strong> on captured videos against a Kling 1.6 try-on-and-animation pipeline, and lower FVD than all four evaluated modular baselines on both benchmarks. Followed by <a href="#vfr">Virtual Fitting Room</a>, which extends this setting to minute-long videos.</p>
-            <p class="publication-links"><a href="DressAndDance/">Project</a><a href="DressAndDance/DnD_full.pdf?v=20260906194949" target="_blank" rel="noreferrer">Full paper</a><a href="https://arxiv.org/abs/2508.21070" target="_blank" rel="noreferrer">Preview (arXiv, Aug. 2025)</a></p>
+            <p class="publication-links"><span class="publication-link-pair"><a href="DressAndDance/">Project</a><span class="publication-link-separator" aria-hidden="true"> | </span><a href="https://arxiv.org/abs/2508.21070" target="_blank" rel="noreferrer" title="Preview (Aug. 2025)">arXiv</a></span><span class="publication-link-separator" aria-hidden="true"> | </span><a href="DressAndDance/DnD_full.pdf?v=20260906194949" target="_blank" rel="noreferrer">Full paper</a></p>
           </div>
         </article>
 
@@ -170,7 +201,7 @@
             <h3><a href="https://papers.nips.cc/paper_files/paper/2024/hash/08a4e10cb5b950971a64cf2155871f51-Abstract-Conference.html" target="_blank" rel="noreferrer">ProEdit: Simple Progression is All You Need for High-Quality 3D Scene Editing</a></h3>
             <p class="authors"><strong>Jun-Kun Chen</strong>, Yu-Xiong Wang</p>
             <p class="summary">Edits 3D scenes in simple progressive steps, with previews, edit-strength control, and tuning-free preservation of scene geometry and appearance.</p>
-            <p class="publication-links"><a href="ProEdit/">Project</a><a href="https://github.com/immortalCO/ProEdit" target="_blank" rel="noreferrer">Code</a><a href="https://papers.nips.cc/paper_files/paper/2024/hash/08a4e10cb5b950971a64cf2155871f51-Abstract-Conference.html" target="_blank" rel="noreferrer">Paper</a><a href="https://arxiv.org/abs/2411.05006" target="_blank" rel="noreferrer">arXiv</a></p>
+            <p class="publication-links"><span class="publication-link-pair"><a href="ProEdit/">Project</a><span class="publication-link-separator" aria-hidden="true"> | </span><a href="https://arxiv.org/abs/2411.05006" target="_blank" rel="noreferrer">arXiv</a></span><span class="publication-link-separator" aria-hidden="true"> | </span><a href="https://github.com/immortalCO/ProEdit" target="_blank" rel="noreferrer">Code</a><span class="publication-link-separator" aria-hidden="true"> | </span><a href="https://papers.nips.cc/paper_files/paper/2024/hash/08a4e10cb5b950971a64cf2155871f51-Abstract-Conference.html" target="_blank" rel="noreferrer">Paper</a></p>
           </div>
         </article>
 
@@ -181,7 +212,7 @@
             <h3><a href="https://openaccess.thecvf.com/content/CVPR2024/html/Chen_ConsistDreamer_3D-Consistent_2D_Diffusion_for_High-Fidelity_Scene_Editing_CVPR_2024_paper.html" target="_blank" rel="noreferrer">ConsistDreamer: 3D-Consistent 2D Diffusion for High-Fidelity Scene Editing</a></h3>
             <p class="authors"><strong>Jun-Kun Chen</strong>, Samuel Rota Bulò, Norman Müller, Lorenzo Porzi, Peter Kontschieder, Yu-Xiong Wang</p>
             <p class="summary">Teaches 2D diffusion to edit 3D scenes consistently across views. Uses <strong>cross-view self-supervision</strong> and staged adaptation, with consistency losses along the full denoising trajectory. A 4-GPU asynchronous pipeline overlaps diffusion training and image generation with scene fitting, for a <strong>10× training speed-up</strong>.</p>
-            <p class="publication-links"><a href="ConsistDreamer/">Project</a><a href="https://openaccess.thecvf.com/content/CVPR2024/html/Chen_ConsistDreamer_3D-Consistent_2D_Diffusion_for_High-Fidelity_Scene_Editing_CVPR_2024_paper.html" target="_blank" rel="noreferrer">Paper</a><a href="https://arxiv.org/abs/2406.09404" target="_blank" rel="noreferrer">arXiv</a></p>
+            <p class="publication-links"><span class="publication-link-pair"><a href="ConsistDreamer/">Project</a><span class="publication-link-separator" aria-hidden="true"> | </span><a href="https://arxiv.org/abs/2406.09404" target="_blank" rel="noreferrer">arXiv</a></span><span class="publication-link-separator" aria-hidden="true"> | </span><a href="https://openaccess.thecvf.com/content/CVPR2024/html/Chen_ConsistDreamer_3D-Consistent_2D_Diffusion_for_High-Fidelity_Scene_Editing_CVPR_2024_paper.html" target="_blank" rel="noreferrer">Paper</a></p>
           </div>
         </article>
 
@@ -192,7 +223,7 @@
             <h3><a href="https://openaccess.thecvf.com/content/CVPR2024/html/Mou_Instruct_4D-to-4D_Editing_4D_Scenes_as_Pseudo-3D_Scenes_Using_2D_CVPR_2024_paper.html" target="_blank" rel="noreferrer">Instruct 4D-to-4D: Editing 4D Scenes as Pseudo-3D Scenes Using 2D Diffusion</a></h3>
             <p class="authors">Linzhan Mou*, <strong>Jun-Kun Chen*</strong>, Yu-Xiong Wang</p>
             <p class="summary">The first instruction-driven 4D editing framework. Treating a dynamic scene as pseudo-3D breaks long 4D edits into tractable problems for 2D diffusion.</p>
-            <p class="publication-links"><a href="Instruct-4D-to-4D/">Project</a><a href="https://github.com/Friedrich-M/Instruct-4D-to-4D" target="_blank" rel="noreferrer">Code</a><a href="https://openaccess.thecvf.com/content/CVPR2024/html/Mou_Instruct_4D-to-4D_Editing_4D_Scenes_as_Pseudo-3D_Scenes_Using_2D_CVPR_2024_paper.html" target="_blank" rel="noreferrer">Paper</a><a href="https://arxiv.org/abs/2406.09402" target="_blank" rel="noreferrer">arXiv</a></p>
+            <p class="publication-links"><span class="publication-link-pair"><a href="Instruct-4D-to-4D/">Project</a><span class="publication-link-separator" aria-hidden="true"> | </span><a href="https://arxiv.org/abs/2406.09402" target="_blank" rel="noreferrer">arXiv</a></span><span class="publication-link-separator" aria-hidden="true"> | </span><a href="https://github.com/Friedrich-M/Instruct-4D-to-4D" target="_blank" rel="noreferrer">Code</a><span class="publication-link-separator" aria-hidden="true"> | </span><a href="https://openaccess.thecvf.com/content/CVPR2024/html/Mou_Instruct_4D-to-4D_Editing_4D_Scenes_as_Pseudo-3D_Scenes_Using_2D_CVPR_2024_paper.html" target="_blank" rel="noreferrer">Paper</a></p>
           </div>
         </article>
 
@@ -203,7 +234,7 @@
             <h3><a href="HDEdit/HDEdit.pdf" target="_blank" rel="noreferrer">HDEdit: Editing Videos and 3D Scenes with Video Diffusion Through Hierarchical Task Decomposition</a></h3>
             <p class="authors">Yanming Zhang*, <strong>Jun-Kun Chen*</strong>, Jipeng Lyu, Yu-Xiong Wang</p>
             <p class="summary">General-purpose, training-free editing of videos and 3D scenes. Hierarchical task decomposition separates instruction following from content preservation.</p>
-            <p class="publication-links"><a href="HDEdit/">Project</a><a href="HDEdit/HDEdit.pdf" target="_blank" rel="noreferrer">PDF (3DV 2026)</a><a href="https://doi.org/10.1109/3DV69130.2026.00150" target="_blank" rel="noreferrer">IEEE</a><a href="https://arxiv.org/abs/2503.10634" target="_blank" rel="noreferrer">Earlier version (arXiv, Mar. 2025)</a></p>
+            <p class="publication-links"><span class="publication-link-pair"><a href="HDEdit/">Project</a><span class="publication-link-separator" aria-hidden="true"> | </span><a href="https://arxiv.org/abs/2503.10634" target="_blank" rel="noreferrer" title="Earlier version (Mar. 2025)">arXiv</a></span><span class="publication-link-separator" aria-hidden="true"> | </span><a href="HDEdit/HDEdit.pdf" target="_blank" rel="noreferrer">PDF (3DV 2026)</a><span class="publication-link-separator" aria-hidden="true"> | </span><a href="https://doi.org/10.1109/3DV69130.2026.00150" target="_blank" rel="noreferrer">IEEE</a></p>
           </div>
         </article>
       </div>
@@ -218,28 +249,28 @@
           <li>
             <p class="pub-year">2027</p>
             <ol class="pub-compact">
-              <li><span class="t"><a href="DressAndDance/DnD_full.pdf?v=20260906194949" target="_blank" rel="noreferrer">Dress&amp;Dance: Dress up and Dance as You Like It</a></span><span class="v">WACV 2027</span><span class="a"><strong>Jun-Kun Chen</strong>, Aayush Bansal, Minh Phuoc Vo, Yu-Xiong Wang <a class="l" href="DressAndDance/">Project</a><a class="l" href="https://arxiv.org/abs/2508.21070" target="_blank" rel="noreferrer">arXiv</a></span></li>
+              <li><span class="t"><a href="DressAndDance/DnD_full.pdf?v=20260906194949" target="_blank" rel="noreferrer">Dress&amp;Dance: Dress up and Dance as You Like It</a></span><span class="v">WACV 2027</span><span class="a"><strong>Jun-Kun Chen</strong>, Aayush Bansal, Minh Phuoc Vo, Yu-Xiong Wang <span class="publication-link-pair"><a href="DressAndDance/">Project</a><span class="publication-link-separator" aria-hidden="true"> | </span><a href="https://arxiv.org/abs/2508.21070" target="_blank" rel="noreferrer">arXiv</a></span></span></li>
             </ol>
           </li>
           <li>
             <p class="pub-year">2026</p>
             <ol class="pub-compact">
-              <li><span class="t"><a href="HDEdit/HDEdit.pdf" target="_blank" rel="noreferrer">HDEdit: Editing Videos and 3D Scenes with Video Diffusion Through Hierarchical Task Decomposition</a></span><span class="v">3DV 2026</span><span class="a">Yanming Zhang*, <strong>Jun-Kun Chen*</strong>, Jipeng Lyu, Yu-Xiong Wang <a class="l" href="HDEdit/">Project</a><a class="l" href="https://arxiv.org/abs/2503.10634" target="_blank" rel="noreferrer">arXiv</a></span></li>
+              <li><span class="t"><a href="HDEdit/HDEdit.pdf" target="_blank" rel="noreferrer">HDEdit: Editing Videos and 3D Scenes with Video Diffusion Through Hierarchical Task Decomposition</a></span><span class="v">3DV 2026</span><span class="a">Yanming Zhang*, <strong>Jun-Kun Chen*</strong>, Jipeng Lyu, Yu-Xiong Wang <span class="publication-link-pair"><a href="HDEdit/">Project</a><span class="publication-link-separator" aria-hidden="true"> | </span><a href="https://arxiv.org/abs/2503.10634" target="_blank" rel="noreferrer">arXiv</a></span></span></li>
             </ol>
           </li>
           <li>
             <p class="pub-year">2025</p>
             <ol class="pub-compact">
-              <li><span class="t"><a href="https://papers.nips.cc/paper_files/paper/2025/hash/e418c5302456a4ef275f43b001830458-Abstract-Conference.html" target="_blank" rel="noreferrer">Virtual Fitting Room: Generating Arbitrarily Long Videos of Virtual Try-On from a Single Image</a></span><span class="v">NeurIPS 2025</span><span class="a"><strong>Jun-Kun Chen</strong>, Aayush Bansal, Minh Phuoc Vo, Yu-Xiong Wang <a class="l" href="VirtualFittingRoom/">Project</a><a class="l" href="https://arxiv.org/abs/2509.04450" target="_blank" rel="noreferrer">arXiv</a></span></li>
+              <li><span class="t"><a href="https://papers.nips.cc/paper_files/paper/2025/hash/e418c5302456a4ef275f43b001830458-Abstract-Conference.html" target="_blank" rel="noreferrer">Virtual Fitting Room: Generating Arbitrarily Long Videos of Virtual Try-On from a Single Image</a></span><span class="v">NeurIPS 2025</span><span class="a"><strong>Jun-Kun Chen</strong>, Aayush Bansal, Minh Phuoc Vo, Yu-Xiong Wang <span class="publication-link-pair"><a href="VirtualFittingRoom/">Project</a><span class="publication-link-separator" aria-hidden="true"> | </span><a href="https://arxiv.org/abs/2509.04450" target="_blank" rel="noreferrer">arXiv</a></span></span></li>
             </ol>
           </li>
           <li>
             <p class="pub-year">2024</p>
             <ol class="pub-compact">
-              <li><span class="t"><a href="https://papers.nips.cc/paper_files/paper/2024/hash/08a4e10cb5b950971a64cf2155871f51-Abstract-Conference.html" target="_blank" rel="noreferrer">ProEdit: Simple Progression is All You Need for High-Quality 3D Scene Editing</a></span><span class="v">NeurIPS 2024</span><span class="a"><strong>Jun-Kun Chen</strong>, Yu-Xiong Wang <a class="l" href="ProEdit/">Project</a><a class="l" href="https://arxiv.org/abs/2411.05006" target="_blank" rel="noreferrer">arXiv</a></span></li>
-              <li><span class="t"><a href="https://papers.nips.cc/paper_files/paper/2024/hash/953d276d037e701fcd97dbb34ebb2394-Abstract-Conference.html" target="_blank" rel="noreferrer">SceneCraft: Layout-Guided 3D Scene Generation</a></span><span class="v">NeurIPS 2024</span><span class="a">Xiuyu Yang*, Yunze Man*, <strong>Jun-Kun Chen</strong>, Yu-Xiong Wang <a class="l" href="https://orangesodahub.github.io/SceneCraft/" target="_blank" rel="noreferrer">Project</a><a class="l" href="https://arxiv.org/abs/2410.09049" target="_blank" rel="noreferrer">arXiv</a></span></li>
-              <li><span class="t"><a href="https://openaccess.thecvf.com/content/CVPR2024/html/Chen_ConsistDreamer_3D-Consistent_2D_Diffusion_for_High-Fidelity_Scene_Editing_CVPR_2024_paper.html" target="_blank" rel="noreferrer">ConsistDreamer: 3D-Consistent 2D Diffusion for High-Fidelity Scene Editing</a></span><span class="v">CVPR 2024</span><span class="a"><strong>Jun-Kun Chen</strong>, Samuel Rota Bulò, Norman Müller, Lorenzo Porzi, Peter Kontschieder, Yu-Xiong Wang <a class="l" href="ConsistDreamer/">Project</a><a class="l" href="https://arxiv.org/abs/2406.09404" target="_blank" rel="noreferrer">arXiv</a></span></li>
-              <li><span class="t"><a href="https://openaccess.thecvf.com/content/CVPR2024/html/Mou_Instruct_4D-to-4D_Editing_4D_Scenes_as_Pseudo-3D_Scenes_Using_2D_CVPR_2024_paper.html" target="_blank" rel="noreferrer">Instruct 4D-to-4D: Editing 4D Scenes as Pseudo-3D Scenes Using 2D Diffusion</a></span><span class="v">CVPR 2024</span><span class="a">Linzhan Mou*, <strong>Jun-Kun Chen*</strong>, Yu-Xiong Wang <a class="l" href="Instruct-4D-to-4D/">Project</a><a class="l" href="https://arxiv.org/abs/2406.09402" target="_blank" rel="noreferrer">arXiv</a></span></li>
+              <li><span class="t"><a href="https://papers.nips.cc/paper_files/paper/2024/hash/08a4e10cb5b950971a64cf2155871f51-Abstract-Conference.html" target="_blank" rel="noreferrer">ProEdit: Simple Progression is All You Need for High-Quality 3D Scene Editing</a></span><span class="v">NeurIPS 2024</span><span class="a"><strong>Jun-Kun Chen</strong>, Yu-Xiong Wang <span class="publication-link-pair"><a href="ProEdit/">Project</a><span class="publication-link-separator" aria-hidden="true"> | </span><a href="https://arxiv.org/abs/2411.05006" target="_blank" rel="noreferrer">arXiv</a></span></span></li>
+              <li><span class="t"><a href="https://papers.nips.cc/paper_files/paper/2024/hash/953d276d037e701fcd97dbb34ebb2394-Abstract-Conference.html" target="_blank" rel="noreferrer">SceneCraft: Layout-Guided 3D Scene Generation</a></span><span class="v">NeurIPS 2024</span><span class="a">Xiuyu Yang*, Yunze Man*, <strong>Jun-Kun Chen</strong>, Yu-Xiong Wang <span class="publication-link-pair"><a href="https://orangesodahub.github.io/SceneCraft/" target="_blank" rel="noreferrer">Project</a><span class="publication-link-separator" aria-hidden="true"> | </span><a href="https://arxiv.org/abs/2410.09049" target="_blank" rel="noreferrer">arXiv</a></span></span></li>
+              <li><span class="t"><a href="https://openaccess.thecvf.com/content/CVPR2024/html/Chen_ConsistDreamer_3D-Consistent_2D_Diffusion_for_High-Fidelity_Scene_Editing_CVPR_2024_paper.html" target="_blank" rel="noreferrer">ConsistDreamer: 3D-Consistent 2D Diffusion for High-Fidelity Scene Editing</a></span><span class="v">CVPR 2024</span><span class="a"><strong>Jun-Kun Chen</strong>, Samuel Rota Bulò, Norman Müller, Lorenzo Porzi, Peter Kontschieder, Yu-Xiong Wang <span class="publication-link-pair"><a href="ConsistDreamer/">Project</a><span class="publication-link-separator" aria-hidden="true"> | </span><a href="https://arxiv.org/abs/2406.09404" target="_blank" rel="noreferrer">arXiv</a></span></span></li>
+              <li><span class="t"><a href="https://openaccess.thecvf.com/content/CVPR2024/html/Mou_Instruct_4D-to-4D_Editing_4D_Scenes_as_Pseudo-3D_Scenes_Using_2D_CVPR_2024_paper.html" target="_blank" rel="noreferrer">Instruct 4D-to-4D: Editing 4D Scenes as Pseudo-3D Scenes Using 2D Diffusion</a></span><span class="v">CVPR 2024</span><span class="a">Linzhan Mou*, <strong>Jun-Kun Chen*</strong>, Yu-Xiong Wang <span class="publication-link-pair"><a href="Instruct-4D-to-4D/">Project</a><span class="publication-link-separator" aria-hidden="true"> | </span><a href="https://arxiv.org/abs/2406.09402" target="_blank" rel="noreferrer">arXiv</a></span></span></li>
             </ol>
           </li>
           <li>
@@ -272,37 +303,6 @@
         </ol>
       </details>
       <p class="name-note">* Equal contribution. Publications appear under Jun-Kun Chen; earlier papers may use Junkun Chen or J. Chen.</p>
-    </section>
-
-    <!-- ============ Current research ============ -->
-    <section class="section" id="research" aria-labelledby="research-title">
-      <div class="section-head">
-        <h2 id="research-title">Current Research: Generative World Models <span class="research-status">Planned submissions to CVPR 2027</span></h2>
-      </div>
-      <p class="section-intro">Three current projects develop and evaluate generative world models for computer use, physical events, and robotics, focusing on reliable predictions of actions and their visual consequences.</p>
-      <div class="research-grid">
-        <article class="research-card">
-<div class="research-media"><video aria-label="GUI training example comparing generated screens with a reference screen." data-preview-video="" loop="" muted="" playsinline="" poster="assets/img/research/cu-feedback-correction.jpg?v=20261102b" preload="metadata"><source src="assets/media/research/cu-feedback-correction.mp4?v=20261102b" type="video/mp4"/></video></div>
-<p class="media-credit">A training-set illustration of GUI next-screen prediction, comparing generated screens with a reference screen.</p>
-<h3>ProofPass: visual GUI world model</h3>
-<p class="backbone">Image diffusion · SenseNova-U1-8B-MoT · <span>2026 · project lead, supervising an undergraduate intern</span></p>
-<p class="body">I lead ProofPass, a visual GUI world model that predicts the screen resulting from a user-interface action. It combines VLM reasoning and diffusion-based image generation, with a <strong>generation-informed training approach</strong> that improves prediction fidelity. Controlled ablations establish the contribution of the training design. On 654 AndroidWorld test transitions, the full system scores <strong>71.86/100</strong> in VLM-judged screen similarity, compared with 66.87 for supervised fine-tuning alone. Across 109 live Android tasks, four agents' pooled success increases by <strong>5.73 percentage points</strong> when they consult the model. The gain also holds against a control that selects among candidate actions without predicted screens.</p>
-</article>
-        <article class="research-card">
-<div class="research-media"><video aria-label="Diagnostic physical video continuations alongside recorded outcomes, illustrating contact and object-persistence errors." data-preview-video="" loop="" muted="" playsinline="" poster="assets/img/research/physics-contact-diagnostics.jpg?v=20261102b" preload="metadata"><source src="assets/media/research/physics-contact-diagnostics.mp4?v=20261102b" type="video/mp4"/></video></div>
-<p class="media-credit">Diagnostic examples of physical video continuation, comparing recordings with generated videos.</p>
-<h3>Plan vs. prior in physical video prediction</h3>
-<p class="backbone">Video diffusion · Cosmos3-Nano · <span>2026 · project lead, supervising an undergraduate intern</span></p>
-<p class="body">I lead a study of which component determines the outcome in <strong>plan-guided video generation</strong>. I post-trained <strong>Cosmos3-Nano</strong> for video continuation and designed controlled prompt interventions with the observed frames and generator held fixed. In the tested system, a stated outcome overrides the video model's prior even when it disagrees with the recorded event. We distinguish <strong>outcome agreement from physical plausibility</strong>: closer reading of the observed prefix improves agreement, while revision after viewing generated clips improves judged plausibility without a clear agreement gain. The observed frames may permit more than one physically plausible future.</p>
-</article>
-        <article class="research-card">
-<div class="research-media"><video aria-label="Robot video predictions for several commanded motions, followed by a synthetic diagnostic comparison." data-preview-video="" loop="" muted="" playsinline="" poster="assets/img/research/robot-motion-conditioned.jpg?v=20261102b" preload="metadata"><source src="assets/media/research/robot-motion-conditioned.mp4?v=20261102b" type="video/mp4"/></video></div>
-<p class="media-credit">Robot-motion prediction in a held-out DROID scene, followed by a synthetic diagnostic.</p>
-<h3>Peek&amp;Perform: robot world model for new setups</h3>
-<p class="backbone">Motion-conditioned video diffusion · Cosmos3-Nano · <span>2026 · solo project</span></p>
-<p class="body">Peek&amp;Perform is a robot video world model for predicting the visual consequences of commanded motion in new setups, without target-camera calibration or per-setup retraining. I independently designed its <strong>control and adaptation methods</strong>, built the training and evaluation pipelines, and post-trained Cosmos3-Nano on more than 100k real and simulated clips. In a comparison on <strong>one unseen robot (24 cases)</strong>, with no method receiving camera calibration, it achieved a robot IoU of <strong>.647 versus .565</strong> for the best of six published world models. On the final six frames, the scores were .575 versus .438.</p>
-</article>
-      </div>
     </section>
 
         <!-- ============ Research vision ============ -->
